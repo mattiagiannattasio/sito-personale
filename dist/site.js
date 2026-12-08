@@ -444,3 +444,40 @@ document.querySelectorAll('.project-embed').forEach(details => {
   const take = document.querySelector('.take-me');
   if (take) take.addEventListener('click', e => { const pool = take.dataset.pool.split(' '); e.preventDefault(); location.href = '/' + pool[Math.floor(Math.random() * pool.length)]; });
 })();
+
+// Letters bar: a quiet, dismissable invitation to The Creative Lens. Shows after the first screen,
+// steps aside wherever a subscribe form or the contact chapter is already on screen.
+(() => {
+  const KEY = 'mg-letters-bar', DAYS = 30;
+  try {
+    const v = localStorage.getItem(KEY);
+    if (v === 'subscribed' || (v && Date.now() - +v < DAYS * 864e5)) return;
+  } catch (e) {}
+  if (document.body.classList.contains('newsletter-page') || /the-creative-lens/.test(location.pathname)) return;
+  const bar = document.createElement('aside');
+  bar.className = 'letters-bar'; bar.setAttribute('aria-label', 'Newsletter');
+  bar.innerHTML = '<p class="lb-text"><a href="the-creative-lens.html">The Creative Lens</a><span>Letters from the studio. Free, no spam.</span></p>' +
+    '<form class="subscribe" action="https://giannattasiomattia.substack.com/api/v1/free?nojs=true" method="post" target="_blank">' +
+    '<label class="sr-only" for="sub-email-bar">Email address</label><input id="sub-email-bar" type="email" name="email" placeholder="Your email" required autocomplete="email" inputmode="email"><button type="submit">Subscribe</button><p class="subscribe-note" aria-live="polite"></p></form>' +
+    '<button class="lb-close" type="button" aria-label="Close">×</button>';
+  document.body.appendChild(bar);
+  const form = bar.querySelector('form'), note = bar.querySelector('.subscribe-note'), btn = form.querySelector('button');
+  form.addEventListener('submit', e => {
+    const input = form.querySelector('input'); if (!input.checkValidity()) return;
+    e.preventDefault(); btn.disabled = true;
+    fetch(form.action.replace('?nojs=true', ''), { method: 'POST', mode: 'no-cors', body: new URLSearchParams({ email: input.value, first_url: location.href }) })
+      .then(() => { form.classList.add('is-done'); note.textContent = 'Almost there. Check your inbox to confirm.'; try { localStorage.setItem(KEY, 'subscribed'); } catch (e) {} setTimeout(() => bar.classList.remove('is-on'), 4000); })
+      .catch(() => { btn.disabled = false; form.submit(); });
+  });
+  let closed = false;
+  bar.querySelector('.lb-close').addEventListener('click', () => { closed = true; bar.classList.remove('is-on'); try { localStorage.setItem(KEY, Date.now()); } catch (e) {} });
+  const blockers = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? blockers.add(en.target) : blockers.delete(en.target)); update(); });
+  document.querySelectorAll('.letters-band, .together, .footer-subscribe, main form.subscribe').forEach(el => io.observe(el));
+  function update() {
+    if (closed) return;
+    const show = scrollY > innerHeight * 0.9 && blockers.size === 0 && !bar.contains(document.activeElement) ? true : bar.contains(document.activeElement);
+    bar.classList.toggle('is-on', show);
+  }
+  addEventListener('scroll', update, { passive: true }); update();
+})();
