@@ -959,6 +959,3 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .article-role { margin: -10px 0 16px; font-size: 12px; line-height: 18px; }
 .project-cta { margin-bottom: var(--space-block); padding-bottom: var(--space-block); border-bottom: 1px solid var(--line); }
 .letters-cols.is-single { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
-/* Client projects without a hosted file: the original post plays at the top, in place of the cover (2026-12-10). */
-.project-top { max-width: 540px; }
-.project-top iframe { display: block; width: 100%; height: calc(min(540px, 100vw - 48px) * 1.25 + 170px); border: 0; background: #fff; }
