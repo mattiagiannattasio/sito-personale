@@ -237,6 +237,10 @@ document.querySelectorAll('.project-embed').forEach(details => {
       const c = sec.querySelector('.archive-section-title .count'); if (c) c.textContent = `(${visible})`;
     });
   });
+  // A link like projects.html?filter=commissioned opens the page already filtered.
+  const start = new URLSearchParams(location.search).get('filter');
+  const sb = start && bar.querySelector(`button[data-filter="${CSS.escape(start)}"]`);
+  if (sb) sb.click();
 })();
 
 // Latest film: the YouTube player loads only when asked.
@@ -473,7 +477,7 @@ document.querySelectorAll('.project-embed').forEach(details => {
   bar.querySelector('.lb-close').addEventListener('click', () => { closed = true; bar.classList.remove('is-on'); try { localStorage.setItem(KEY, Date.now()); } catch (e) {} });
   const blockers = new Set();
   const io = new IntersectionObserver(es => { es.forEach(en => en.isIntersecting ? blockers.add(en.target) : blockers.delete(en.target)); update(); });
-  document.querySelectorAll('.letters-band, .together, .footer-subscribe, main form.subscribe').forEach(el => io.observe(el));
+  document.querySelectorAll('.together, .footer-subscribe, main form.subscribe').forEach(el => io.observe(el));
   function update() {
     if (closed) return;
     const show = scrollY > innerHeight * 0.9 && blockers.size === 0 && !bar.contains(document.activeElement) ? true : bar.contains(document.activeElement);
