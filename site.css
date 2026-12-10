@@ -958,3 +958,4 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 /* Commissioned projects: my role under the kicker, an invitation before the next film. */
 .article-role { margin: -10px 0 16px; font-size: 12px; line-height: 18px; }
 .project-cta { margin-bottom: var(--space-block); padding-bottom: var(--space-block); border-bottom: 1px solid var(--line); }
+.letters-cols.is-single { grid-template-columns: minmax(0, 1fr); max-width: 560px; }
