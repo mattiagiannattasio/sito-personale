@@ -953,3 +953,8 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
   .letters-bar .subscribe { grid-column: 1 / -1; grid-row: 2; padding-right: 10px; }
 }
 @media print { .letters-bar { display: none !important; } }
+/* From the studio: latest film and letters in one chapter (2026-12-10). */
+.studio-film { margin-bottom: calc(var(--space-block) * 1.5); }
+/* Commissioned projects: my role under the kicker, an invitation before the next film. */
+.article-role { margin: -10px 0 16px; font-size: 12px; line-height: 18px; }
+.project-cta { margin-bottom: var(--space-block); padding-bottom: var(--space-block); border-bottom: 1px solid var(--line); }
