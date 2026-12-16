@@ -535,3 +535,22 @@ document.querySelectorAll('.project-embed').forEach(details => {
   const head = () => { const r = sec.getBoundingClientRect(); document.body.classList.toggle('over-letters', r.top < 36 && r.bottom > 36); };
   addEventListener('scroll', head, { passive: true }); head();
 })();
+
+// Newsletter words rise in one by one when the film comes on screen.
+(() => {
+  const sec = document.querySelector('.chapter-letters.has-film'), line = sec && sec.querySelector('.letter-line');
+  if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0;
+  const wrap = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3 && n.textContent.trim()) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; } const s = document.createElement('span'); s.className = 'lw'; s.style.setProperty('--i', i++); s.textContent = w; f.appendChild(s); });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1 && n.classList.contains('letter-name')) wrap(n);
+  });
+  wrap(line);
+  const to = line.querySelector('.letter-to'); if (to) to.style.setProperty('--i', i++);
+  const act = sec.querySelector('.brief-actions'); if (act) act.style.setProperty('--i', i + 4);
+  sec.classList.add('js-rise');
+  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } }), { threshold: .35 }).observe(sec);
+})();
