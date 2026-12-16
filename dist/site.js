@@ -457,7 +457,7 @@ document.querySelectorAll('.project-embed').forEach(details => {
     const v = localStorage.getItem(KEY);
     if (v === 'subscribed' || (v && Date.now() - +v < DAYS * 864e5)) return;
   } catch (e) {}
-  if (document.body.classList.contains('newsletter-page') || /the-creative-lens/.test(location.pathname)) return;
+  if (document.body.classList.contains('home-page') || document.body.classList.contains('newsletter-page') || /the-creative-lens/.test(location.pathname)) return;
   const bar = document.createElement('aside');
   bar.className = 'letters-bar'; bar.setAttribute('aria-label', 'Newsletter');
   bar.innerHTML = '<p class="lb-text"><a href="the-creative-lens.html">The Creative Lens</a><span>Letters from the studio. Free, no spam.</span></p>' +
@@ -522,13 +522,4 @@ document.querySelectorAll('.project-embed').forEach(details => {
     navigator.clipboard.writeText(`${sentence()}\n\n${EMAIL}`).then(() => { hint.textContent = `no mail app? it’s copied, paste it to ${EMAIL}`; }).catch(() => {});
   });
   update();
-})();
-
-// Postmark on the newsletter box: today's date in Parma.
-(() => {
-  const d = document.querySelector('[data-pm-day]'), m = document.querySelector('[data-pm-month]');
-  if (!d || !m) return;
-  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', day: '2-digit', month: 'short', year: 'numeric' }).formatToParts(new Date());
-  const get = t => p.find(x => x.type === t).value;
-  d.textContent = get('day'); m.textContent = `${get('month').toUpperCase()} ${get('year')}`;
 })();
