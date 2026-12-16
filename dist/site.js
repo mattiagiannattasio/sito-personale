@@ -531,4 +531,7 @@ document.querySelectorAll('.project-embed').forEach(details => {
   new IntersectionObserver(es => es.forEach(en => {
     if (en.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); } else v.pause();
   }), { rootMargin: '200px 0px' }).observe(v);
+  const sec = v.closest('.chapter-letters');
+  const head = () => { const r = sec.getBoundingClientRect(); document.body.classList.toggle('over-letters', r.top < 36 && r.bottom > 36); };
+  addEventListener('scroll', head, { passive: true }); head();
 })();

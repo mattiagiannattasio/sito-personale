@@ -1139,3 +1139,7 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .has-film .brief-alt:hover { color: #fff; }
 .has-film .letter-form .subscribe-note { color: #fff; }
 @media (max-width: 620px) { .has-film .letters-box { margin-inline: auto; width: calc(100% - 48px); padding: 0 0 40px; } }
+/* Header turns white over the newsletter film too, like over the hero. */
+.home-page.over-letters .site-header { color: #fff; }
+.home-page.over-letters .site-header::before { opacity: 0; }
+.home-page.over-letters .site-header :is(a, button, .brand, .mobile-work, .menu-toggle) { color: #fff; }
