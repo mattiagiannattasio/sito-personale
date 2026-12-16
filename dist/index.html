@@ -92,7 +92,7 @@
       </div>
       <a class="brand" href="index.html" aria-label="Mattia Giannattasio — homepage" aria-current="page"><span>Mattia</span> <span>Giannattasio</span></a>
       <nav class="site-nav" aria-label="Main navigation">
-        <a class="nav-primary" href="projects.html" aria-label="Work, 39 projects">Work<sup class="nav-count" aria-hidden="true">39</sup></a>
+        <a class="nav-primary" href="projects.html">Work</a>
         <a class="nav-primary" href="the-creative-lens.html">Newsletter</a>
         <a class="nav-secondary" href="work-with-me.html">Work with me</a>
       </nav>
@@ -189,25 +189,15 @@
 
     <section class="chapter chapter-letters" aria-labelledby="letters-title">
       <div class="chapter-inner letters-box">
-        <div class="letters-main">
-          <h2 class="chapter-title" id="letters-title">The Creative Lens</h2>
-          <p class="chapter-lede">the real process behind my work: what i’m making, what went wrong, what i’m trying next. the stuff i don’t post anywhere else.</p>
-          <form class="subscribe" action="https://giannattasiomattia.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
-            <label class="sr-only" for="sub-email-home">Email address</label>
-            <input id="sub-email-home" type="email" name="email" placeholder="Your email" required autocomplete="email" inputmode="email">
-            <button type="submit">Subscribe</button>
-            <p class="subscribe-note" aria-live="polite">one letter when i have something worth telling you. you can leave anytime, no hard feelings (:</p>
-          </form>
-        </div>
-        <div class="letters-side">
-          <p class="letters-sub">latest letters</p>
-          <ul class="letters-list">
-              <li><a href="https://giannattasiomattia.substack.com/p/when-did-everyone-become-optional" target="_blank" rel="noopener noreferrer"><span class="ll-title">when did everyone become optional?</span></a></li>
-              <li><a href="https://giannattasiomattia.substack.com/p/how-i-led-the-creative-direction" target="_blank" rel="noopener noreferrer"><span class="ll-title">How I Led the Creative Direction of a Music Artist</span></a></li>
-              <li><a href="https://giannattasiomattia.substack.com/p/how-the-atomic-bomb-anticipated-chatgpt" target="_blank" rel="noopener noreferrer"><span class="ll-title">How the Atomic Bomb Anticipated ChatGPT</span></a></li>
-            </ul>
-          <a class="chapter-link" href="https://giannattasiomattia.substack.com/archive" target="_blank" rel="noopener noreferrer">All letters <span aria-hidden="true">↗</span></a>
-        </div>
+        <h2 class="sr-only" id="letters-title">The Creative Lens, the newsletter</h2>
+        <form class="subscribe letter-form" action="https://giannattasiomattia.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
+          <p class="letter-line"><span class="letter-name">The Creative Lens</span> is my newsletter. the real process behind my work, the stuff i don’t post anywhere else. send the next letter <span class="letter-to">to <label class="sr-only" for="sub-email-home">Email address</label><input id="sub-email-home" type="email" name="email" placeholder="your email" required autocomplete="email" inputmode="email"></span></p>
+          <div class="brief-actions">
+            <button type="submit" class="letter-send">Subscribe <span aria-hidden="true">→</span></button>
+            <a class="brief-alt" href="the-creative-lens.html">Read the letters</a>
+          </div>
+          <p class="subscribe-note" aria-live="polite"></p>
+        </form>
       </div>
     </section>
 
@@ -215,14 +205,11 @@
       <div class="chapter-inner">
         <h2 class="sr-only" id="together-title">Start a project</h2>
         <p class="brief" data-brief>
-          I’m making
-          <button type="button" class="brief-pick" data-options="a short film|a product film|a campaign|a documentary|something new">a short film</button>
-          for
-          <button type="button" class="brief-pick" data-options="a brand|a museum|an agency|a music artist|a foundation">a brand</button>,
-          and I need it
-          <button type="button" class="brief-pick" data-options="next month|this spring|this summer|whenever it’s right|yesterday">next month</button>.
+          <span class="brief-row">I’m making <button type="button" class="brief-pick" data-options="a short film|a product film|a campaign|a documentary|something new">a short film</button></span>
+          <span class="brief-row">for <button type="button" class="brief-pick" data-options="a brand|a museum|an agency|a music artist|a foundation">a brand</button>,</span>
+          <span class="brief-row">by <button type="button" class="brief-pick" data-options="next month|this spring|this summer|next year|yesterday">next month</button>.</span>
         </p>
-        <p class="brief-hint">tap the underlined words to make it yours</p>
+        <p class="brief-hint" aria-live="polite"></p>
         <div class="brief-actions">
           <a class="brief-send" href="mailto:mattia.giannattasio@gmail.com" data-brief-send>Send it to Mattia <span aria-hidden="true">→</span></a>
           <a class="brief-alt" href="work-with-me.html">How I work</a>
