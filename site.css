@@ -1186,12 +1186,19 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 @media (prefers-reduced-motion: reduce) { .sketch-btn:hover .sketch-line { animation: none; } }
 
 /* The name over the film: smaller, the two words apart, like a line of a title card. */
-.hero-name { flex-direction: row; justify-content: center; align-items: center; gap: clamp(64px, 16vw, 300px); font-size: clamp(26px, 2.9vw, 46px); line-height: 1; letter-spacing: -.035em; font-weight: 500; text-shadow: 0 0 40px #00000040; }
-.hero-welcome:not([hidden]) { position: absolute; left: 50%; top: 50%; height: auto; translate: -50% -50%; width: max-content; max-width: 30vw; font-family: var(--hand); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; letter-spacing: .01em; color: #fff; text-align: center; white-space: normal; rotate: -3deg; }
-.hero-name { position: relative; }
-@media (max-width: 620px) {
-  .hero-name { gap: 28px; font-size: 26px; }
-  .hero-welcome:not([hidden]) { top: 100%; translate: -50% 1.2em; max-width: 80vw; font-size: 20px; }
-}
 .title-wrap { justify-self: start; }
-.hero-welcome:not([hidden]) { top: 100%; translate: -50% .9em; max-width: min(80vw, 420px); }
+
+/* The name stays big; the welcome back is written by hand between the two words. */
+.hero-welcome:not([hidden]) { height: auto; margin: .45em 0 .3em; font-family: var(--hand); font-size: clamp(20px, 1.8vw, 28px); line-height: 1.1; letter-spacing: .01em; color: #fff; rotate: -3deg; transform: none; }
+
+/* Notes around the site: next to a title, above a picture, after a link. */
+.note-host { position: relative; width: fit-content; max-width: 100%; }
+.hand-note.at-right { position: absolute; left: 100%; top: -.2em; margin-left: 16px; rotate: -6deg; transform-origin: left center; }
+.hand-note.at-top { margin: 0 0 8px 2px; rotate: -4deg; width: max-content; }
+.hand-note.inline { display: inline-block; margin-left: 14px; rotate: -5deg; vertical-align: middle; }
+.project-cta { position: relative; }
+.hand-note.cta-note { position: absolute; right: 36px; top: 1.4em; rotate: 4deg; }
+@media (max-width: 760px) {
+  .hand-note.at-right { position: static; display: block; margin: 6px 0 0 2px; rotate: -3deg; width: max-content; }
+  .hand-note.cta-note { right: 0; top: -.2em; }
+}
