@@ -485,3 +485,33 @@ document.querySelectorAll('.project-embed').forEach(details => {
   }
   addEventListener('scroll', update, { passive: true }); update();
 })();
+
+// Brief: tap a word to cycle through options, then send the sentence as the first line of an email.
+(() => {
+  const brief = document.querySelector('[data-brief]');
+  if (!brief) return;
+  const send = document.querySelector('[data-brief-send]'), hint = document.querySelector('.brief-hint');
+  const EMAIL = 'mattia.giannattasio@gmail.com';
+  const sentence = () => brief.textContent.replace(/\s+/g, ' ').replace(/ ,/g, ',').replace(/ \./g, '.').trim();
+  const update = () => {
+    const picks = [...brief.querySelectorAll('.brief-pick')].map(b => b.textContent);
+    const subject = `New project: ${picks[0]} for ${picks[1]}`;
+    const body = `Hi Mattia,\n\n${sentence()}\n\nA few words about it:\n\n`;
+    send.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  brief.querySelectorAll('.brief-pick').forEach(btn => {
+    const opts = btn.dataset.options.split('|');
+    btn.addEventListener('click', () => {
+      const next = opts[(opts.indexOf(btn.textContent) + 1) % opts.length];
+      btn.classList.remove('is-flip'); void btn.offsetWidth; btn.classList.add('is-flip');
+      btn.textContent = next; update();
+    });
+  });
+  send.addEventListener('click', () => {
+    if (!navigator.clipboard) return;
+    navigator.clipboard.writeText(`${sentence()}\n\n${EMAIL}`).then(() => {
+      hint.textContent = `no mail app? it’s copied, paste it to ${EMAIL}`;
+    }).catch(() => {});
+  });
+  update();
+})();
