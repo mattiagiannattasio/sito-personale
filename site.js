@@ -523,3 +523,82 @@ document.querySelectorAll('.project-embed').forEach(details => {
   });
   update();
 })();
+
+// Newsletter film: loads and plays only while the chapter is on screen.
+(() => {
+  const v = document.querySelector('[data-letters-film]');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' }).observe(v);
+  const sec = v.closest('.chapter-letters');
+  const head = () => { const r = sec.getBoundingClientRect(); document.body.classList.toggle('over-letters', r.top < 36 && r.bottom > 36); };
+  addEventListener('scroll', head, { passive: true }); head();
+})();
+
+// Newsletter words rise in one by one when the film comes on screen.
+(() => {
+  const sec = document.querySelector('.chapter-letters.has-film'), line = sec && sec.querySelector('.letter-line');
+  if (!line || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  let i = 0;
+  const wrap = node => [...node.childNodes].forEach(n => {
+    if (n.nodeType === 3 && n.textContent.trim()) {
+      const f = document.createDocumentFragment();
+      n.textContent.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) { f.appendChild(document.createTextNode(w)); return; } const s = document.createElement('span'); s.className = 'lw'; s.style.setProperty('--i', i++); s.textContent = w; f.appendChild(s); });
+      n.replaceWith(f);
+    } else if (n.nodeType === 1 && n.classList.contains('letter-name')) wrap(n);
+  });
+  wrap(line);
+  const to = line.querySelector('.letter-to'); if (to) to.style.setProperty('--i', i++);
+  const act = sec.querySelector('.brief-actions'); if (act) act.style.setProperty('--i', i + 4);
+  sec.classList.add('js-rise');
+  new IntersectionObserver((es, o) => es.forEach(en => { if (en.isIntersecting) { sec.classList.add('is-in'); o.disconnect(); } }), { threshold: .35 }).observe(sec);
+})();
+
+// Handwritten notes write themselves when they come on screen.
+(() => {
+  const notes = document.querySelectorAll('.hand-note');
+  if (!notes.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('js-hand');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { const n = en.target._note; setTimeout(() => n.classList.add('is-written'), 500); io.unobserve(en.target); } }), { threshold: .5 });
+  notes.forEach(n => { const host = n.parentElement; host._note = n; io.observe(host); });
+})();
+
+// Buttons drawn around with a pen: two wobbly loops, a little different on every visit.
+(() => {
+  const btns = document.querySelectorAll('.letter-send, .brief-send');
+  if (!btns.length && !document.querySelector('.work-filter')) return;
+  const loop = (w, h, j) => {
+    const r = h / 2, q = () => (Math.random() - .5) * j, pts = [];
+    for (let k = 0; k <= 28; k++) {
+      const t = k / 28, per = 2 * (w - 2 * r) + 2 * Math.PI * r, d = t * per; let x, y;
+      if (d < w - 2 * r) { x = r + d; y = 0; }
+      else if (d < w - 2 * r + Math.PI * r) { const a = (d - (w - 2 * r)) / r - Math.PI / 2; x = w - r + r * Math.cos(a); y = r + r * Math.sin(a); }
+      else if (d < 2 * (w - 2 * r) + Math.PI * r) { x = w - r - (d - (w - 2 * r) - Math.PI * r); y = h; }
+      else { const a = (d - 2 * (w - 2 * r) - Math.PI * r) / r + Math.PI / 2; x = r + r * Math.cos(a); y = r + r * Math.sin(a); }
+      pts.push([x + q(), y + q()]);
+    }
+    pts.push([pts[1][0] + 6 + q(), pts[1][1] + q()]); // the pen overshoots where it started
+    let p = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
+    for (let k = 1; k < pts.length - 1; k++) { const mx = (pts[k][0] + pts[k + 1][0]) / 2, my = (pts[k][1] + pts[k + 1][1]) / 2; p += ` Q${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
+    return p;
+  };
+  const draw = b => {
+    const px = b.dataset.sketchPadX ? +b.dataset.sketchPadX : 8, py = b.dataset.sketchPadY ? +b.dataset.sketchPadY : 8;
+    const w = b.offsetWidth + px, h = b.offsetHeight + py; if (!w || !h) return;
+    let svg = b.querySelector('.sketch-line');
+    if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'sketch-line'); svg.setAttribute('aria-hidden', 'true'); b.appendChild(svg); }
+    svg.setAttribute('viewBox', `-2 -2 ${w + 4} ${h + 4}`);
+    svg.innerHTML = `<path d="${loop(w, h, 3.2)}"/><path d="${loop(w, h, 4.5)}" transform="translate(1.2 -.8)"/>`;
+  };
+  btns.forEach(b => { b.classList.add('sketch-btn'); draw(b); });
+  // Work filter: the active choice gets circled with the pen.
+  const filters = document.querySelectorAll('.work-filter button');
+  const circle = () => filters.forEach(b => {
+    b.dataset.sketchPadX = 26; b.dataset.sketchPadY = 16; b.classList.add('sketch-circle');
+    if (b.getAttribute('aria-pressed') === 'true') draw(b); else b.querySelector('.sketch-line')?.remove();
+  });
+  if (filters.length) { circle(); filters.forEach(b => new MutationObserver(circle).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] })); }
+  let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => btns.forEach(draw), 200); });
+  document.fonts && document.fonts.ready.then(() => btns.forEach(draw));
+})();
