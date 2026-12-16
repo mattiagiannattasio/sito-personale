@@ -1150,3 +1150,48 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .js-rise .lw, .js-rise .letter-to, .js-rise .brief-actions { opacity: 0; filter: blur(6px); transform: translateY(.3em); }
 .js-rise.is-in .lw, .js-rise.is-in .letter-to, .js-rise.is-in .brief-actions { opacity: 1; filter: none; transform: none; transition: opacity .9s var(--ease-settle), filter .9s var(--ease-settle), transform .9s var(--ease-settle); transition-delay: calc(var(--i, 0) * 45ms); }
 @media (prefers-reduced-motion: reduce) { .js-rise .lw, .js-rise .letter-to, .js-rise .brief-actions { opacity: 1; filter: none; transform: none; } }
+
+/* ==========================================================================
+   2026-12-16 e: the human hand. Notes that write themselves, buttons drawn
+   around with a pen, a smaller name over the film.
+   ========================================================================== */
+@font-face { font-family: "Reenie Beanie"; src: url("assets/fonts/reenie-beanie.woff2") format("woff2"); font-display: swap; }
+:root { --hand: "Reenie Beanie", "Marker Felt", cursive; }
+
+/* Handwritten notes, a little crooked, written left to right when they come on screen. */
+.title-wrap { position: relative; display: inline-block; grid-column: 1; }
+.hand-note { margin: 0; font-family: var(--hand); font-size: clamp(22px, 1.9vw, 28px); line-height: 1; font-weight: 400; letter-spacing: .01em; color: var(--ink); white-space: nowrap; pointer-events: none; }
+.title-wrap .hand-note { position: absolute; left: 100%; top: -.35em; margin-left: 18px; rotate: -6deg; transform-origin: left center; }
+.chapter-contact .chapter-inner { position: relative; }
+.chapter-contact .hand-note { position: absolute; right: 4%; top: -1.2em; rotate: 5deg; }
+.has-film .hand-note-film { margin: 0 0 14px 4px; color: #fff; rotate: -4deg; transform-origin: left center; width: max-content; }
+.js-hand .hand-note { clip-path: inset(-20% 100% -20% 0); }
+.js-hand .hand-note.is-written { clip-path: inset(-20% 0 -20% 0); transition: clip-path 1.3s steps(18, end); }
+@media (max-width: 620px) {
+  .title-wrap .hand-note { position: static; display: block; margin: 10px 0 0 2px; rotate: -3deg; }
+  .chapter-contact .hand-note { position: static; margin: 0 0 18px; rotate: -3deg; width: max-content; }
+}
+@media (prefers-reduced-motion: reduce) { .js-hand .hand-note { clip-path: none; } }
+
+/* Buttons drawn around with a pen: no fill, a wobbly double line. */
+.sketch-btn { position: relative; isolation: isolate; }
+.letters-box .letter-form .letter-send.sketch-btn, .brief-send.sketch-btn { background: transparent; color: currentColor; }
+.has-film .letters-box .letter-form .letter-send.sketch-btn { color: #fff; }
+.brief-send.sketch-btn { color: var(--ink); }
+.sketch-line { position: absolute; inset: -4px; width: calc(100% + 8px); height: calc(100% + 8px); overflow: visible; pointer-events: none; z-index: -1; }
+.sketch-line path { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.sketch-line path + path { opacity: .55; }
+.sketch-btn:hover .sketch-line { animation: sketch-jitter .5s steps(3) infinite; }
+@keyframes sketch-jitter { 33% { translate: .5px -.5px; } 66% { translate: -.5px .4px; } }
+@media (prefers-reduced-motion: reduce) { .sketch-btn:hover .sketch-line { animation: none; } }
+
+/* The name over the film: smaller, the two words apart, like a line of a title card. */
+.hero-name { flex-direction: row; justify-content: center; align-items: center; gap: clamp(64px, 16vw, 300px); font-size: clamp(26px, 2.9vw, 46px); line-height: 1; letter-spacing: -.035em; font-weight: 500; text-shadow: 0 0 40px #00000040; }
+.hero-welcome:not([hidden]) { position: absolute; left: 50%; top: 50%; height: auto; translate: -50% -50%; width: max-content; max-width: 30vw; font-family: var(--hand); font-size: clamp(20px, 1.8vw, 26px); line-height: 1.1; letter-spacing: .01em; color: #fff; text-align: center; white-space: normal; rotate: -3deg; }
+.hero-name { position: relative; }
+@media (max-width: 620px) {
+  .hero-name { gap: 28px; font-size: 26px; }
+  .hero-welcome:not([hidden]) { top: 100%; translate: -50% 1.2em; max-width: 80vw; font-size: 20px; }
+}
+.title-wrap { justify-self: start; }
+.hero-welcome:not([hidden]) { top: 100%; translate: -50% .9em; max-width: min(80vw, 420px); }

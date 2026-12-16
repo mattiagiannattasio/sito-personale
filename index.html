@@ -132,7 +132,7 @@
     <section class="chapter chapter-work" aria-labelledby="work-title">
       <div class="chapter-inner">
         <header class="chapter-head">
-          <h2 class="chapter-title" id="work-title">Selected work</h2>
+          <div class="title-wrap"><h2 class="chapter-title" id="work-title">Selected work</h2><p class="hand-note" aria-hidden="true">my favourites, for now</p></div>
           <a class="chapter-link" href="projects.html">All work <span aria-hidden="true">→</span></a>
         </header>
         <div class="work-grid">
@@ -167,7 +167,7 @@
     <section class="chapter chapter-films" aria-labelledby="films-title">
       <div class="chapter-inner">
         <header class="chapter-head">
-          <h2 class="chapter-title" id="films-title">YouTube</h2>
+          <div class="title-wrap"><h2 class="chapter-title" id="films-title">YouTube</h2><p class="hand-note" aria-hidden="true">the process, unfiltered</p></div>
           <a class="chapter-link" href="https://www.youtube.com/@mattia_giannattasio?sub_confirmation=1" target="_blank" rel="noopener noreferrer">Subscribe <span aria-hidden="true">↗</span></a>
         </header>
         <div class="film-grid">
@@ -190,12 +190,15 @@
     <section class="chapter chapter-letters has-film" aria-labelledby="letters-title">
       <figure class="letters-film" aria-hidden="true">
         <video muted loop playsinline preload="none" poster="assets/newsletter/poster.webp" data-letters-film>
+          <source src="assets/newsletter/newsletter-mobile-av1.mp4" type='video/mp4; codecs="av01.0.08M.08"' media="(max-width: 620px)">
           <source src="assets/newsletter/newsletter-mobile.mp4" type="video/mp4" media="(max-width: 620px)">
+          <source src="assets/newsletter/newsletter-1920-av1.mp4" type='video/mp4; codecs="av01.0.12M.08"'>
           <source src="assets/newsletter/newsletter-1920.mp4" type="video/mp4">
         </video>
       </figure>
       <div class="chapter-inner letters-box">
         <h2 class="sr-only" id="letters-title">The Creative Lens, the newsletter</h2>
+        <p class="hand-note hand-note-film" aria-hidden="true">no spam, promise (:</p>
         <form class="subscribe letter-form" action="https://giannattasiomattia.substack.com/api/v1/free?nojs=true" method="post" target="_blank">
           <p class="letter-line"><span class="letter-name">The Creative Lens</span> is my newsletter. the real process behind my work, the stuff i don’t post anywhere else. send the next letter <span class="letter-to">to <label class="sr-only" for="sub-email-home">Email address</label><input id="sub-email-home" type="email" name="email" placeholder="your email" required autocomplete="email" inputmode="email"></span></p>
           <div class="brief-actions">
@@ -210,6 +213,7 @@
     <section class="chapter chapter-contact together" aria-labelledby="together-title">
       <div class="chapter-inner">
         <h2 class="sr-only" id="together-title">Start a project</h2>
+        <p class="hand-note" aria-hidden="true">i read every single one</p>
         <p class="brief" data-brief>
           <span class="brief-row">I’m making <button type="button" class="brief-pick" data-options="a short film|a product film|a campaign|a documentary|something new">a short film</button></span>
           <span class="brief-row">for <button type="button" class="brief-pick" data-options="a brand|a museum|an agency|a music artist|a foundation">a brand</button>,</span>
