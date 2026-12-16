@@ -1119,3 +1119,23 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .content-section h2, .article-body h2, .newsletter-details h2, .related-label { margin-bottom: 20px; font-size: clamp(22px, 2vw, 28px); line-height: 1.15; font-weight: 400; letter-spacing: -.035em; }
 @media (prefers-reduced-motion: reduce) { .brief-pick.is-flip { animation: none; } }
 .newsletter-hero h1 { white-space: nowrap; }
+
+/* ==========================================================================
+   2026-12-16 d: the newsletter sits on Mattia's own work. Full screen film,
+   the sentence over it, like the hero.
+   ========================================================================== */
+.home-page .chapter-letters.has-film { position: relative; display: grid; align-items: end; min-height: 100svh; margin-top: clamp(96px, 10vw, 168px); padding: 0; overflow: hidden; background: #111; color: #fff; isolation: isolate; }
+.letters-film { position: absolute; inset: 0; margin: 0; z-index: -1; }
+.letters-film video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.letters-film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, #000000b3 0%, #00000066 38%, #00000026 70%, #00000040 100%); pointer-events: none; }
+.has-film .letters-box { width: min(1200px, calc(100% - 48px)); margin: 0 auto; padding: 0 0 clamp(48px, 7vw, 104px); background: none; border-radius: 0; }
+.has-film .letter-line { color: #ffffffd1; text-shadow: 0 0 40px #00000040; }
+.has-film .letter-name { color: #fff; }
+.has-film .letters-box .letter-form input { color: #fff; border-bottom-color: #fff; }
+.has-film .letters-box .letter-form input::placeholder { color: #fff; }
+.has-film .letters-box .letter-form input:focus::placeholder { color: #ffffff73; }
+.has-film .letters-box .letter-form .letter-send { background: #fff; color: #000; }
+.has-film .brief-alt { color: #ffffffb3; border-bottom-color: #ffffff59; }
+.has-film .brief-alt:hover { color: #fff; }
+.has-film .letter-form .subscribe-note { color: #fff; }
+@media (max-width: 620px) { .has-film .letters-box { margin-inline: auto; width: calc(100% - 48px); padding: 0 0 40px; } }

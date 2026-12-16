@@ -523,3 +523,12 @@ document.querySelectorAll('.project-embed').forEach(details => {
   });
   update();
 })();
+
+// Newsletter film: loads and plays only while the chapter is on screen.
+(() => {
+  const v = document.querySelector('[data-letters-film]');
+  if (!v || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(es => es.forEach(en => {
+    if (en.isIntersecting) { if (v.preload === 'none') { v.preload = 'auto'; v.load(); } v.play().catch(() => {}); } else v.pause();
+  }), { rootMargin: '200px 0px' }).observe(v);
+})();
