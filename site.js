@@ -567,7 +567,7 @@ document.querySelectorAll('.project-embed').forEach(details => {
 // Buttons drawn around with a pen: two wobbly loops, a little different on every visit.
 (() => {
   const btns = document.querySelectorAll('.letter-send, .brief-send');
-  if (!btns.length) return;
+  if (!btns.length && !document.querySelector('.work-filter')) return;
   const loop = (w, h, j) => {
     const r = h / 2, q = () => (Math.random() - .5) * j, pts = [];
     for (let k = 0; k <= 28; k++) {
@@ -584,13 +584,21 @@ document.querySelectorAll('.project-embed').forEach(details => {
     return p;
   };
   const draw = b => {
-    const w = b.offsetWidth + 8, h = b.offsetHeight + 8; if (!w || !h) return;
+    const px = b.dataset.sketchPadX ? +b.dataset.sketchPadX : 8, py = b.dataset.sketchPadY ? +b.dataset.sketchPadY : 8;
+    const w = b.offsetWidth + px, h = b.offsetHeight + py; if (!w || !h) return;
     let svg = b.querySelector('.sketch-line');
     if (!svg) { svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.setAttribute('class', 'sketch-line'); svg.setAttribute('aria-hidden', 'true'); b.appendChild(svg); }
     svg.setAttribute('viewBox', `-2 -2 ${w + 4} ${h + 4}`);
     svg.innerHTML = `<path d="${loop(w, h, 3.2)}"/><path d="${loop(w, h, 4.5)}" transform="translate(1.2 -.8)"/>`;
   };
   btns.forEach(b => { b.classList.add('sketch-btn'); draw(b); });
+  // Work filter: the active choice gets circled with the pen.
+  const filters = document.querySelectorAll('.work-filter button');
+  const circle = () => filters.forEach(b => {
+    b.dataset.sketchPadX = 26; b.dataset.sketchPadY = 16; b.classList.add('sketch-circle');
+    if (b.getAttribute('aria-pressed') === 'true') draw(b); else b.querySelector('.sketch-line')?.remove();
+  });
+  if (filters.length) { circle(); filters.forEach(b => new MutationObserver(circle).observe(b, { attributes: true, attributeFilter: ['aria-pressed'] })); }
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => btns.forEach(draw), 200); });
   document.fonts && document.fonts.ready.then(() => btns.forEach(draw));
 })();

@@ -1202,3 +1202,7 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
   .hand-note.at-right { position: static; display: block; margin: 6px 0 0 2px; rotate: -3deg; width: max-content; }
   .hand-note.cta-note { right: 0; top: -.2em; }
 }
+/* Work filter: the active choice is circled by hand. */
+.sketch-circle { position: relative; isolation: isolate; }
+.sketch-circle .sketch-line { inset: -8px -13px; width: calc(100% + 26px); height: calc(100% + 16px); color: var(--ink); }
+.work-filter { gap: 10px 30px; }
