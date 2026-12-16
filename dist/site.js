@@ -486,32 +486,49 @@ document.querySelectorAll('.project-embed').forEach(details => {
   addEventListener('scroll', update, { passive: true }); update();
 })();
 
-// Brief: tap a word to cycle through options, then send the sentence as the first line of an email.
+// Brief: the sentence keeps changing by itself, one word at a time, to show the range of work.
+// Touching a word takes over; the button sends the sentence as it reads at that moment.
 (() => {
   const brief = document.querySelector('[data-brief]');
   if (!brief) return;
   const send = document.querySelector('[data-brief-send]'), hint = document.querySelector('.brief-hint');
   const EMAIL = 'mattia.giannattasio@gmail.com';
+  const picks = [...brief.querySelectorAll('.brief-pick')];
   const sentence = () => brief.textContent.replace(/\s+/g, ' ').replace(/ ,/g, ',').replace(/ \./g, '.').trim();
   const update = () => {
-    const picks = [...brief.querySelectorAll('.brief-pick')].map(b => b.textContent);
-    const subject = `New project: ${picks[0]} for ${picks[1]}`;
+    const subject = `New project: ${picks[0].textContent} for ${picks[1].textContent}`;
     const body = `Hi Mattia,\n\n${sentence()}\n\nA few words about it:\n\n`;
     send.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
-  brief.querySelectorAll('.brief-pick').forEach(btn => {
+  const swap = (btn, next) => {
+    btn.classList.remove('is-flip'); void btn.offsetWidth;
+    btn.textContent = next; btn.classList.add('is-flip'); update();
+  };
+  let auto = !matchMedia('(prefers-reduced-motion: reduce)').matches, visible = false, hold = false, last = -1;
+  picks.forEach(btn => {
     const opts = btn.dataset.options.split('|');
-    btn.addEventListener('click', () => {
-      const next = opts[(opts.indexOf(btn.textContent) + 1) % opts.length];
-      btn.classList.remove('is-flip'); void btn.offsetWidth; btn.classList.add('is-flip');
-      btn.textContent = next; update();
-    });
+    btn.addEventListener('click', () => { auto = false; swap(btn, opts[(opts.indexOf(btn.textContent) + 1) % opts.length]); });
   });
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; }, { threshold: .4 }).observe(brief);
+  [send].forEach(el => { el.addEventListener('pointerenter', () => { hold = true; }); el.addEventListener('pointerleave', () => { hold = false; }); el.addEventListener('focus', () => { hold = true; }); el.addEventListener('blur', () => { hold = false; }); });
+  setInterval(() => {
+    if (!auto || !visible || hold || document.hidden) return;
+    let i; do { i = Math.floor(Math.random() * picks.length); } while (i === last); last = i;
+    const btn = picks[i], opts = btn.dataset.options.split('|').filter(o => o !== btn.textContent);
+    swap(btn, opts[Math.floor(Math.random() * opts.length)]);
+  }, 1500);
   send.addEventListener('click', () => {
     if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(`${sentence()}\n\n${EMAIL}`).then(() => {
-      hint.textContent = `no mail app? it’s copied, paste it to ${EMAIL}`;
-    }).catch(() => {});
+    navigator.clipboard.writeText(`${sentence()}\n\n${EMAIL}`).then(() => { hint.textContent = `no mail app? it’s copied, paste it to ${EMAIL}`; }).catch(() => {});
   });
   update();
+})();
+
+// Postmark on the newsletter box: today's date in Parma.
+(() => {
+  const d = document.querySelector('[data-pm-day]'), m = document.querySelector('[data-pm-month]');
+  if (!d || !m) return;
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Rome', day: '2-digit', month: 'short', year: 'numeric' }).formatToParts(new Date());
+  const get = t => p.find(x => x.type === t).value;
+  d.textContent = get('day'); m.textContent = `${get('month').toUpperCase()} ${get('year')}`;
 })();

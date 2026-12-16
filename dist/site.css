@@ -1071,3 +1071,44 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
   .footer-live > .text-link { grid-column: 1; grid-row: auto; justify-self: start; margin: 8px 0 0 -10px; }
   .footer-inner.footer-live .footer-copy { grid-row: auto; }
 }
+
+/* ==========================================================================
+   2026-12-16 c: navigation says where you are with an underline, never a box.
+   ========================================================================== */
+.site-nav .nav-primary { margin-right: 0; }
+.site-nav .nav-secondary:not([aria-current]), .home-page:not(.past-film) .site-nav .nav-secondary:not([aria-current]) { color: inherit; font-weight: 500; }
+.header-links a::after, .site-nav a::after { inset: auto 0 -6px 0; height: 1px; border: 0; border-radius: 0; background: currentColor; }
+.header-links a:focus-visible::after, .site-nav a:focus-visible::after { border: 0; }
+.mg-glide-host .mg-glide { border: 0; border-radius: 0; background: linear-gradient(currentColor, currentColor) no-repeat 50% calc(100% - 4px) / calc(100% - 20px) 1px; }
+.mobile-menu nav a[aria-current="page"] span::after { inset: auto 0 -4px 0; height: 1px; border: 0; border-radius: 0; background: currentColor; }
+.header-inner > .mobile-work[aria-current="page"]::after { opacity: 1; inset: auto 10px 4px 10px; height: 1px; border: 0; border-radius: 0; background: currentColor; }
+
+/* Brief: words change by themselves with the site's rise. */
+.brief-pick { display: inline-block; }
+@keyframes brief-flip { from { opacity: 0; filter: blur(6px); translate: 0 10px; } to { opacity: 1; filter: none; translate: 0 0; } }
+.brief-pick.is-flip { animation: brief-flip .8s var(--ease-settle); }
+.brief-hint { min-height: 20px; margin-top: 12px; }
+.brief-hint:empty { margin-top: 0; min-height: 0; }
+
+/* Newsletter: a letter with today's postmark. One title, one sentence to complete, one button. */
+.letters-box { position: relative; overflow: hidden; }
+.postmark { position: absolute; top: clamp(20px, 3vw, 44px); right: clamp(20px, 3vw, 44px); width: clamp(96px, 11vw, 150px); height: auto; color: #1a1a1a; opacity: .8; rotate: -12deg; transition: rotate 1.2s var(--ease-settle); }
+.letters-box:hover .postmark { rotate: 8deg; }
+.postmark text { fill: currentColor; font-family: var(--sans); }
+.pm-ring { font-size: 14px; }
+.pm-day { font-size: 44px; font-weight: 500; letter-spacing: -.04em; }
+.pm-month { font-size: 13px; letter-spacing: .12em; }
+.letters-box:has(.subscribe.is-done) .postmark { animation: pm-stamp .7s var(--ease-settle); opacity: 1; }
+@keyframes pm-stamp { from { scale: 1.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+.letter-form.subscribe { display: block; max-width: 560px; }
+.letter-line { margin: 24px 0 28px; font-size: clamp(20px, 2vw, 28px); line-height: 1.32; letter-spacing: -.03em; color: var(--ink); text-wrap: pretty; }
+.letters-main .letter-form input { display: inline-block; width: 9.5em; max-width: 100%; height: auto; padding: 0 0 2px; border: 0; border-bottom: .06em solid #b5b5b5; border-radius: 0; background: transparent; font: inherit; font-size: inherit; letter-spacing: inherit; color: var(--ink); }
+.letters-main .letter-form input::placeholder { color: #8a8a8a; }
+.letters-main .letter-form input:focus { border-color: var(--ink); }
+.letters-main .letter-form .letter-send { display: inline-flex; align-items: center; gap: 10px; height: 52px; padding: 0 26px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 500; letter-spacing: -.02em; cursor: pointer; transition: transform .3s var(--ease-settle); }
+.letters-main .letter-form .letter-send:hover { transform: translateY(-2px); opacity: 1; }
+.letter-form .subscribe-note { margin-top: 16px; }
+.letter-form.is-done .letter-line { display: none; }
+.letters-side { align-self: end; }
+@media (max-width: 900px) { .letters-main .chapter-title { max-width: calc(100% - 110px); } }
+@media (prefers-reduced-motion: reduce) { .brief-pick.is-flip, .letters-box:has(.subscribe.is-done) .postmark { animation: none; } }
