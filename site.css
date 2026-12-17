@@ -1239,9 +1239,26 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
    2026-12-17 Footer: no divider. A soft glow of Parma's sky right now
    (night, blue hour, golden hour, day) separates the footer from the page.
    ========================================================================== */
-.site-footer { position: relative; isolation: isolate; padding-top: clamp(120px, 14vw, 200px); }
-.site-footer::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: 0; height: calc(clamp(120px, 14vw, 200px) - 28px); background: radial-gradient(48% 140% at 50% 100%, var(--sky-core, #ffd9a0) 0%, var(--sky-mid, #ffb36b) 30%, var(--sky-edge, #ffe7cf00) 78%); opacity: var(--sky-o, .5); filter: blur(18px); pointer-events: none; transition: opacity 2s ease, background 2s ease; -webkit-mask-image: linear-gradient(to bottom, #0000 0%, #000 70%, #000 88%, #0000 100%); mask-image: linear-gradient(to bottom, #0000 0%, #000 70%, #000 88%, #0000 100%); }
+.site-footer { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(96px, 10vw, 160px); }
+.site-footer::before { content: ""; position: absolute; z-index: -1; inset: 0 -10% -2px; background: radial-gradient(75% 95% at 50% 100%, var(--sky-core, #ffd9a0) 0%, var(--sky-mid, #ffb36b) 38%, var(--sky-edge, #ffe7cf00) 100%); opacity: var(--sky-o, .5); filter: blur(10px); pointer-events: none; transition: opacity 2s ease, background 2s ease; }
 .footer-inner.footer-live, .footer-inner { border-top: 0; }
 @media (prefers-reduced-motion: reduce) { .site-footer::before { transition: none; } }
 .home-page .chapter-work .work-card.is-lead { grid-column: 1 / -1; }
 .home-page .chapter-work .work-card.is-lead .work-image { aspect-ratio: 16 / 8; }
+
+/* 2026-12-17 Home lowdown: a quick list for whoever lands here, in the spirit of benji.org. */
+.home-page .chapter-lowdown { padding-top: clamp(72px, 8vw, 128px); }
+.lowdown { display: grid; gap: 28px; }
+.lowdown > .lo-group { max-width: 760px; }
+.lo-group { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 24px; }
+.lo-label { margin: 0; font-size: 14px; line-height: 26px; font-weight: 400; letter-spacing: -.01em; color: var(--muted); }
+.lo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.lo-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 6px; align-items: baseline; font-size: 15px; line-height: 26px; letter-spacing: -.015em; text-decoration: none; color: var(--ink); transition: color .3s var(--ease-settle); }
+.lo-name { font-weight: 500; }
+.lo-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
+.lo-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
+.lo-list a:hover .lo-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (max-width: 620px) {
+  .lo-group { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .lo-list a { font-size: 15px; }
+}
