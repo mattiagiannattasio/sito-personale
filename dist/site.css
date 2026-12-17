@@ -1256,3 +1256,11 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .lowdown a:hover .lo-meta { color: var(--ink); }
 @media (max-width: 620px) { .lowdown a { font-size: 17px; } .lowdown .lo-meta { font-size: 13px; } }
 
+
+/* 2026-12-17 Photo wall for photo posts (product photography, Nothing). */
+.photo-wall { columns: 3; column-gap: 16px; }
+.photo-wall figure { margin: 0 0 16px; break-inside: avoid; }
+.photo-wall img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .photo-wall { columns: 2; column-gap: 10px; } .photo-wall figure { margin-bottom: 10px; } }
+.article-media.photo-wall { width: min(1200px, calc(100% - 48px)); max-width: none; }
+.article-media.photo-wall img { max-height: none; object-fit: initial; }
