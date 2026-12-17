@@ -1208,3 +1208,30 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .work-filter { gap: 10px 30px; }
 /* 2026-12-17: nothing between the two words of the name. */
 .hero-name .hero-welcome { display: none !important; }
+
+/* ==========================================================================
+   2026-12-17 Archive: everything I've made, scattered on one wall.
+   ========================================================================== */
+.archive-page { background: #f4f3ef; }
+.ax-bar { position: sticky; top: 72px; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; width: min(1400px, calc(100% - 48px)); margin: calc(var(--site-top) + 96px) auto 0; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; }
+.ax-scale { display: inline-flex; align-items: center; gap: 10px; }
+.ax-scale input { width: 120px; accent-color: var(--ink); }
+.ax-types { display: inline-flex; gap: 18px; }
+.ax-types button { padding: 0; border: 0; background: none; font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--muted); cursor: pointer; }
+.ax-types button[aria-pressed="true"], .ax-types button:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+.ax-mark { position: fixed; left: 50%; top: 50%; z-index: 4; margin: 0; translate: -50% -50%; font-family: var(--hand); font-size: clamp(64px, 9vw, 150px); line-height: 1; color: var(--ink); pointer-events: none; mix-blend-mode: difference; color: #fff; rotate: -4deg; transition: opacity .6s var(--ease-settle); }
+.ax-mark.is-gone { opacity: 0; }
+.ax-wall { --s: 1; display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; gap: calc(36px * var(--s)) calc(30px * var(--s)); width: min(1400px, calc(100% - 48px)); margin: 48px auto var(--space-section); }
+.ax { display: grid; gap: 6px; width: calc(var(--w) * var(--s)); margin-top: calc(var(--dy) * var(--s)); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 10px; line-height: 1.2; letter-spacing: .03em; color: var(--muted); text-decoration: none; transition: opacity .4s var(--ease-settle), translate .4s var(--ease-settle); }
+.ax img { display: block; width: 100%; height: auto; background: #e6e4de; box-shadow: 0 1px 2px #0000000f; transition: filter .4s var(--ease-settle); }
+.ax-foot { display: flex; justify-content: space-between; gap: 8px; }
+.ax-title { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: right; opacity: 0; transition: opacity .3s; color: var(--ink); }
+.ax:hover .ax-title, .ax:focus-visible .ax-title { opacity: 1; }
+.ax:hover { translate: 0 -3px; }
+.ax.is-off { display: none; }
+.archive-page .site-footer { background: #f4f3ef; }
+@media (max-width: 620px) {
+  .ax-bar { top: 60px; margin-top: 110px; gap: 10px 18px; }
+  .ax-wall { gap: 22px 14px; }
+  .ax { width: calc(var(--w) * var(--s) * .62); margin-top: calc(var(--dy) * var(--s) * .4); }
+}

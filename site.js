@@ -602,3 +602,19 @@ document.querySelectorAll('.project-embed').forEach(details => {
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => btns.forEach(draw), 200); });
   document.fonts && document.fonts.ready.then(() => btns.forEach(draw));
 })();
+
+// Archive: scale the wall, filter by type, the hand-written title fades once you start looking.
+(() => {
+  const wall = document.querySelector('[data-ax-wall]');
+  if (!wall) return;
+  const range = document.querySelector('[data-ax-scale]'), mark = document.querySelector('.ax-mark');
+  range && range.addEventListener('input', () => wall.style.setProperty('--s', range.value));
+  const btns = document.querySelectorAll('[data-ax]');
+  btns.forEach(b => b.addEventListener('click', () => {
+    btns.forEach(x => x.setAttribute('aria-pressed', x === b));
+    const t = b.dataset.ax;
+    wall.querySelectorAll('.ax').forEach(a => a.classList.toggle('is-off', t !== 'all' && !a.dataset.type.split(' ').includes(t)));
+  }));
+  const fade = () => mark && mark.classList.toggle('is-gone', scrollY > 120);
+  addEventListener('scroll', fade, { passive: true }); fade();
+})();
