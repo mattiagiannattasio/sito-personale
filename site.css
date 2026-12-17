@@ -1246,19 +1246,10 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .home-page .chapter-work .work-card.is-lead { grid-column: 1 / -1; }
 .home-page .chapter-work .work-card.is-lead .work-image { aspect-ratio: 16 / 8; }
 
-/* 2026-12-17 Home lowdown: a quick list for whoever lands here, in the spirit of benji.org. */
-.home-page .chapter-lowdown { padding-top: clamp(72px, 8vw, 128px); }
-.lowdown { display: grid; gap: 28px; }
-.lowdown > .lo-group { max-width: 760px; }
-.lo-group { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 0 24px; }
-.lo-label { margin: 0; font-size: 14px; line-height: 26px; font-weight: 400; letter-spacing: -.01em; color: var(--muted); }
-.lo-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
-.lo-list a { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 0 6px; align-items: baseline; font-size: 15px; line-height: 26px; letter-spacing: -.015em; text-decoration: none; color: var(--ink); transition: color .3s var(--ease-settle); }
-.lo-name { font-weight: 500; }
-.lo-desc { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; color: var(--muted); }
-.lo-meta { color: var(--muted); font-variant-numeric: tabular-nums; }
-.lo-list a:hover .lo-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-@media (max-width: 620px) {
-  .lo-group { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .lo-list a { font-size: 15px; }
-}
+/* 2026-12-17 Home links: the main channels, centred, names only. */
+.home-page .chapter-lowdown { padding-top: clamp(56px, 6vw, 96px); padding-bottom: 0; }
+.lowdown { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; }
+.lowdown a { font-size: 15px; line-height: 26px; letter-spacing: -.015em; color: var(--ink); text-decoration: none; }
+.lowdown a:hover, .lowdown a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media (max-width: 620px) { .lowdown { gap: 8px 24px; } }
+
