@@ -1215,15 +1215,15 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
    ========================================================================== */
 .archive-page { background: #eeebe3; }
 .archive-page .site-footer { background: #eeebe3; }
-.album { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center; width: min(1600px, calc(100% - 32px)); margin: calc(var(--site-top) + 110px) auto var(--space-section); }
-.ph { position: relative; display: block; flex: none; width: calc(var(--w) * .74); margin: calc(var(--dy) * .8) var(--mx) 14px; padding: 3px; background: #fff; translate: var(--dx) 0; rotate: var(--r, 0deg); transition: rotate .5s var(--ease-settle); }
+.album { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; width: 100%; margin: calc(var(--site-top) + 64px) 0 var(--space-section); padding: 0 .6vw; box-sizing: border-box; }
+.ph { position: relative; display: block; flex: none; width: calc(var(--w) * .052vw); margin: calc(var(--dy) * .055vw) calc(var(--mx) * .04vw) 1vw; padding: 3px; background: #fff; translate: var(--dx) 0; rotate: var(--r, 0deg); transition: rotate .5s var(--ease-settle); }
 .ph img { display: block; width: 100%; height: auto; background: #dedad0; }
 .ph-cap { position: absolute; inset: 3px; display: flex; align-items: flex-end; padding: 12px 12px 10px; background: linear-gradient(to top, #ffffffeb 0%, #ffffffa6 28%, #ffffff00 62%); font-size: 13px; line-height: 1.25; color: var(--ink); opacity: 0; transition: opacity .45s var(--ease-settle); pointer-events: none; }
 .ph:hover, .ph:focus-visible { rotate: 0deg; z-index: 1; }
 .ph:hover .ph-cap, .ph:focus-visible .ph-cap { opacity: 1; }
 @media (max-width: 700px) {
-  .album { width: calc(100% - 12px); margin-top: calc(var(--site-top) + 80px); }
-  .ph { width: calc(var(--w) * .46); margin: calc(var(--dy) * .35) calc(var(--mx) * .3) 8px; padding: 2px; translate: calc(var(--dx) * .3) 0; }
+  .album { padding: 0 4px; justify-content: space-between; margin-top: calc(var(--site-top) + 80px); }
+  .ph { width: calc(var(--w) * .12vw); margin: calc(var(--dy) * .35px) calc(var(--mx) * .3px) 8px; padding: 2px; translate: calc(var(--dx) * .3) 0; }
   .ph-cap { display: none; }
 }
 }
