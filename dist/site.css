@@ -1248,8 +1248,11 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 
 /* 2026-12-17 Home links: the main channels, centred, names only. */
 .home-page .chapter-lowdown { padding-top: clamp(56px, 6vw, 96px); padding-bottom: 0; }
-.lowdown { list-style: none; margin: 0 auto; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 40px; }
-.lowdown a { font-size: 15px; line-height: 26px; letter-spacing: -.015em; color: var(--ink); text-decoration: none; }
-.lowdown a:hover, .lowdown a:focus-visible { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
-@media (max-width: 620px) { .lowdown { gap: 8px 24px; } }
+.lowdown { list-style: none; margin: 0 auto; padding: 0; width: min(560px, calc(100% - 48px)); border-top: 1px solid var(--line, #0000001a); }
+.lowdown li { border-bottom: 1px solid var(--line, #0000001a); }
+.lowdown a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; font-size: 18px; line-height: 26px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.lowdown .lo-meta { font-size: 14px; color: var(--muted); transition: color .3s var(--ease-settle); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lowdown a:hover .lo-name, .lowdown a:focus-visible .lo-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lowdown a:hover .lo-meta { color: var(--ink); }
+@media (max-width: 620px) { .lowdown a { font-size: 17px; } .lowdown .lo-meta { font-size: 13px; } }
 
