@@ -1227,3 +1227,10 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
   .ph-cap { display: none; }
 }
 }
+/* 2026-12-17: Newsletter page in the home style: the film first, then the letters. */
+.newsletter-page .chapter-nl-letters { padding-bottom: clamp(96px, 10vw, 168px); }
+.newsletter-page .chapter-nl-letters .letters-list { margin: 32px 0 28px; gap: 18px; max-width: 760px; }
+.newsletter-page .chapter-nl-letters .ll-title { font-size: clamp(18px, 1.6vw, 22px); line-height: 1.3; }
+/* 2026-12-17: no index numbers on project pages, like Work. */
+.article-index { display: none; }
+.newsletter-page .chapter-letters.has-film { margin-top: 0; }
