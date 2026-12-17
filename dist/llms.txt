@@ -1,6 +1,6 @@
 # Mattia Giannattasio
 
-> Filmmaker, designer and photographer based in Parma, Italy. He makes short films and visual campaigns for technology brands and cultural institutions. Previously known online as SirBean.
+> Filmmaker, designer and photographer based in Parma, Italy. He makes short films and visual campaigns for brands and artists. Previously known online as SirBean.
 
 ## About
 - [About](https://mattiagiannattasio.com/about): background and selected recognition
@@ -10,36 +10,32 @@
 ## Selected recognition
 - Fisheye Magazine #76 (2026): How I See Colors, photography
 - Workspaces #502 (2025): feature interview, https://workspaces.xyz/p/502-mattia-giannattasio
-- Il Parco Romantico (2025): short film for Fondazione Magnani-Rocca
-- David Zwirner Gallery (2025): press photography for the Giorgio Morandi exhibition
 - Pragmatika Media (2022): photography featured in an article on the Sony World Photography Awards
 - Venice Photo Lab (2020): photography exhibition
 
 ## Films
-- [Meravigliosa Biblioteca](https://mattiagiannattasio.com/meravigliosa-biblioteca): Documentary film, 2026. A documentary film by Mattia Giannattasio for Fondazione Cariparma, with Kreativehouse, about a hidden library in Busseto.
 - [Roncato](https://mattiagiannattasio.com/roncato): Product film, 2026. For Roncato, with Plasma. I directed a product film built around movement, geometry and the rhythm of the frame.
 - [Things I Don’t Want to Forget](https://mattiagiannattasio.com/mymind): Product film, 2025. For mymind. Colours, quotes, ideas and the things I save.
 - [Diana](https://mattiagiannattasio.com/diana): Portrait film, 2026. A personal portrait of Diana Kononykhina, a friend who makes clothes by hand.
 - [The Subtle Art of Slowing Down](https://mattiagiannattasio.com/the-subtle-art-of-slowing-down): Visual essay, 2025. A personal film about creativity, burnout and the cost of never stopping.
-- [The Villa of Masterpieces](https://mattiagiannattasio.com/villa-of-masterpieces): Short film, 2026. For Fondazione Magnani-Rocca. Inside the villa, with Zaffira the cat.
-- [Girl of the Night Garden](https://mattiagiannattasio.com/girl-of-the-night-garden): Animated film, 2026. A nocturnal dream. 1980s manga, faded television and dark nostalgia.
 - [Destiny](https://mattiagiannattasio.com/destiny-noah-baine): Visual campaign, 2026. Visual direction for Noah Baine. Recanati, small-town Italy and the influence of UK club culture.
 - [Finding Your Own Path](https://mattiagiannattasio.com/finding-your-own-path): Short film, 2026. A visual poem about finding your own path.
 - [Connected / Disconnected](https://mattiagiannattasio.com/time-and-each-other): Visual essay, 2026. A personal film about how we experience time and each other now.
 - [A Candle Flame or a Wildfire?](https://mattiagiannattasio.com/candle-flame-wildfire): Short film, 2026. A short film about trying to figure out where you belong.
 - [Like Roots](https://mattiagiannattasio.com/like-roots): Short film, 2026. Memories we think we’ve forgotten, still living inside us like roots.
 - [Fallin’](https://mattiagiannattasio.com/fallin-noah-baine): Visual campaign, 2026. Visual direction for Noah Baine. An email, a single, twenty days of work.
-- [Contemporary Mosaic Biennale](https://mattiagiannattasio.com/mosaic-biennale): Exhibition coverage, 2025. For MAR Ravenna, with Kreativehouse. Different ways of working with mosaic.
 - [Trains](https://mattiagiannattasio.com/trains): Short film, 2025. Hours spent on trains, turned into a short story.
 - [Language of Light](https://mattiagiannattasio.com/language-of-light): Product film, 2025. With Plasma. A film about learning to work with light.
 - [iPhone Setup](https://mattiagiannattasio.com/moft-iphone-setup): Product film, 2025. For MOFT. An iPhone and the accessories I use around it.
 - [Shooting Static](https://mattiagiannattasio.com/moft-static): Product film, 2025. With MOFT. A small tripod and the phone held still.
 - [Warp](https://mattiagiannattasio.com/polarpro-warp): Product film, 2025. A film with PolarPro’s Warp filter. Familiar objects, distorted light.
-- [Il Parco Romantico](https://mattiagiannattasio.com/fondazione-magnani-rocca): Documentary film, 2025. For Fondazione Magnani-Rocca, with Kreativehouse. A film about restoring the Romantic Park.
 - [Analog](https://mattiagiannattasio.com/ugmonk-analog): Product film, 2025. A film about Ugmonk Analog. Planning the day on paper.
 - [Pocket Dispo](https://mattiagiannattasio.com/pocket-dispo): Product film, 2025. A disposable-camera lens on a modern camera.
 - [Brick](https://mattiagiannattasio.com/brick): Product film, 2025. A film about Brick and the habit of reaching for a phone.
 - [Weapon of Mass Distraction](https://mattiagiannattasio.com/weapon-distraction): Short film, 2024. A short film about learning from social media, and losing time to it.
+- [Cinematic Demo](https://mattiagiannattasio.com/screen-studio-cinematic-demo): Product film, 2026. A launch film for Screen Studio 4.0.
+- [Nothing Phone (2a)](https://mattiagiannattasio.com/nothing-phone-2a): Product film, 2024. Personal film and photos.
+- [Where it started](https://mattiagiannattasio.com/product-photography): Product photography, 2022 to 2025, for brands like MOFT, Orbitkey, Opal and tomtoc.
 - [A Product Film in 24 Hours](https://mattiagiannattasio.com/moft-24-hours): Product film, 2024. For MOFT. From the first idea to the final edit in less than a day.
 
 ## More

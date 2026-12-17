@@ -1234,3 +1234,33 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 /* 2026-12-17: no index numbers on project pages, like Work. */
 .article-index { display: none; }
 .newsletter-page .chapter-letters.has-film { margin-top: 0; }
+
+/* ==========================================================================
+   2026-12-17 Footer: no divider. A soft glow of Parma's sky right now
+   (night, blue hour, golden hour, day) separates the footer from the page.
+   ========================================================================== */
+.site-footer { position: relative; isolation: isolate; overflow: hidden; padding-top: clamp(96px, 10vw, 160px); }
+.site-footer::before { content: ""; position: absolute; z-index: -1; inset: 0 -10% -2px; background: radial-gradient(75% 95% at 50% 100%, var(--sky-core, #ffd9a0) 0%, var(--sky-mid, #ffb36b) 38%, var(--sky-edge, #ffe7cf00) 100%); opacity: var(--sky-o, .5); filter: blur(10px); pointer-events: none; transition: opacity 2s ease, background 2s ease; }
+.footer-inner.footer-live, .footer-inner { border-top: 0; }
+@media (prefers-reduced-motion: reduce) { .site-footer::before { transition: none; } }
+.home-page .chapter-work .work-card.is-lead { grid-column: 1 / -1; }
+.home-page .chapter-work .work-card.is-lead .work-image { aspect-ratio: 16 / 8; }
+
+/* 2026-12-17 Home links: the main channels, centred, names only. */
+.home-page .chapter-lowdown { padding-top: clamp(56px, 6vw, 96px); padding-bottom: 0; }
+.lowdown { list-style: none; margin: 0 auto; padding: 0; width: min(560px, calc(100% - 48px)); border-top: 1px solid var(--line, #0000001a); }
+.lowdown li { border-bottom: 1px solid var(--line, #0000001a); }
+.lowdown a { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 14px 0; font-size: 18px; line-height: 26px; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
+.lowdown .lo-meta { font-size: 14px; color: var(--muted); transition: color .3s var(--ease-settle); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.lowdown a:hover .lo-name, .lowdown a:focus-visible .lo-name { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.lowdown a:hover .lo-meta { color: var(--ink); }
+@media (max-width: 620px) { .lowdown a { font-size: 17px; } .lowdown .lo-meta { font-size: 13px; } }
+
+
+/* 2026-12-17 Photo wall for photo posts (product photography, Nothing). */
+.photo-wall { columns: 3; column-gap: 16px; }
+.photo-wall figure { margin: 0 0 16px; break-inside: avoid; }
+.photo-wall img { display: block; width: 100%; height: auto; }
+@media (max-width: 900px) { .photo-wall { columns: 2; column-gap: 10px; } .photo-wall figure { margin-bottom: 10px; } }
+.article-media.photo-wall { width: min(1200px, calc(100% - 48px)); max-width: none; }
+.article-media.photo-wall img { max-height: none; object-fit: initial; }

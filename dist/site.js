@@ -602,3 +602,44 @@ document.querySelectorAll('.project-embed').forEach(details => {
   let t; addEventListener('resize', () => { clearTimeout(t); t = setTimeout(() => btns.forEach(draw), 200); });
   document.fonts && document.fonts.ready.then(() => btns.forEach(draw));
 })();
+
+// Footer sky: the glow above the footer follows the sun in Parma, minute by minute.
+(() => {
+  const foot = document.querySelector('.site-footer');
+  if (!foot) return;
+  const lat = 44.8015, lng = 10.3279, rad = Math.PI / 180;
+  const elev = now => {
+    const start = Date.UTC(now.getUTCFullYear(), 0, 0), day = Math.floor((now - start) / 864e5);
+    const hour = now.getUTCHours() + now.getUTCMinutes() / 60;
+    const g = 2 * Math.PI / 365 * (day - 1 + (hour - 12) / 24);
+    const eq = 229.18 * (0.000075 + 0.001868 * Math.cos(g) - 0.032077 * Math.sin(g) - 0.014615 * Math.cos(2 * g) - 0.040849 * Math.sin(2 * g));
+    const decl = 0.006918 - 0.399912 * Math.cos(g) + 0.070257 * Math.sin(g) - 0.006758 * Math.cos(2 * g) + 0.000907 * Math.sin(2 * g) - 0.002697 * Math.cos(3 * g) + 0.00148 * Math.sin(3 * g);
+    const ha = ((hour * 60 + eq + 4 * lng) / 4 - 180) * rad;
+    const cosZ = Math.sin(lat * rad) * Math.sin(decl) + Math.cos(lat * rad) * Math.cos(decl) * Math.cos(ha);
+    return 90 - Math.acos(Math.min(1, Math.max(-1, cosZ))) / rad;
+  };
+  // Key moments of the sky: [sun elevation, core, middle, opacity].
+  const stops = [
+    [-18, [52, 66, 120], [24, 30, 64], .30],   // night
+    [-8, [92, 104, 168], [58, 62, 120], .34],  // late dusk
+    [-4, [214, 150, 190], [120, 118, 190], .42], // blue hour
+    [0, [255, 150, 92], [232, 112, 110], .55],  // sunset
+    [6, [255, 196, 122], [255, 150, 90], .52],  // golden hour
+    [20, [255, 222, 168], [168, 204, 255], .52], // day
+    [60, [255, 236, 200], [172, 208, 255], .48]  // noon
+  ];
+  const mix = (a, b, t) => a.map((v, i) => Math.round(v + (b[i] - v) * t));
+  const paint = () => {
+    const e = Math.max(-18, Math.min(60, elev(new Date())));
+    let i = 0; while (i < stops.length - 2 && e > stops[i + 1][0]) i++;
+    const [e0, c0, m0, o0] = stops[i], [e1, c1, m1, o1] = stops[i + 1];
+    const t = Math.min(1, Math.max(0, (e - e0) / (e1 - e0)));
+    const s = t * t * (3 - 2 * t);
+    const c = mix(c0, c1, s), m = mix(m0, m1, s);
+    foot.style.setProperty('--sky-core', `rgb(${c})`);
+    foot.style.setProperty('--sky-mid', `rgb(${m} / .7)`.replace(/,/g, ' '));
+    foot.style.setProperty('--sky-edge', `rgb(${m.join(' ')} / 0)`);
+    foot.style.setProperty('--sky-o', (o0 + (o1 - o0) * s).toFixed(3));
+  };
+  paint(); setInterval(paint, 60000);
+})();
