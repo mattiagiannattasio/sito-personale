@@ -1206,3 +1206,5 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .sketch-circle { position: relative; isolation: isolate; }
 .sketch-circle .sketch-line { inset: -8px -13px; width: calc(100% + 26px); height: calc(100% + 16px); color: var(--ink); }
 .work-filter { gap: 10px 30px; }
+/* 2026-12-17: nothing between the two words of the name. */
+.hero-name .hero-welcome { display: none !important; }
