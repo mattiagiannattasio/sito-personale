@@ -439,11 +439,7 @@ document.querySelectorAll('.project-embed').forEach(details => {
   const years = [...document.querySelectorAll('.archive-item[data-cat] .archive-year')];
   if (years.length) {
     const count = {}; years.forEach(y => { const k = y.textContent.trim(); count[k] = (count[k] || 0) + 1; });
-    years.forEach(y => {
-      const k = y.textContent.trim(), row = y.closest('.archive-item');
-      row.addEventListener('mouseenter', () => { y.textContent = `${k} · ${count[k]} project${count[k] > 1 ? 's' : ''}`; });
-      row.addEventListener('mouseleave', () => { y.textContent = k; });
-    });
+    // (hover count removed 18/12: it overlapped the covers)
   }
   const take = document.querySelector('.take-me');
   if (take) take.addEventListener('click', e => { const pool = take.dataset.pool.split(' '); e.preventDefault(); location.href = '/' + pool[Math.floor(Math.random() * pool.length)]; });
@@ -650,4 +646,17 @@ document.querySelectorAll('.project-embed').forEach(details => {
   if (!hero) return;
   const header = () => document.body.classList.toggle('past-film', hero.getBoundingClientRect().bottom < 72);
   addEventListener('scroll', header, { passive: true }); addEventListener('resize', header); header();
+})();
+
+// Hire me: a wobbly pen line draws itself under "Write to me" a moment after the page opens.
+(() => {
+  const a = document.querySelector('.hire-send'); if (!a) return;
+  const w = 400, pts = []; for (let k = 0; k <= 16; k++) pts.push([k / 16 * w, 6 + Math.sin(k * 1.3) * 1.6 + (Math.random() - .5) * 2.6 + k * .18]);
+  let d = `M${pts[0][0]} ${pts[0][1].toFixed(1)}`;
+  for (let k = 1; k < pts.length - 1; k++) { const mx = (pts[k][0] + pts[k + 1][0]) / 2, my = (pts[k][1] + pts[k + 1][1]) / 2; d += ` Q${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)} ${mx.toFixed(1)} ${my.toFixed(1)}`; }
+  d += ` Q${(w - 30)} ${(pts[16][1] - 3).toFixed(1)} ${w - 70} ${(pts[16][1] + 1).toFixed(1)}`;
+  const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  svg.setAttribute('class', 'hire-line'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', `0 0 ${w} 16`); svg.setAttribute('preserveAspectRatio', 'none');
+  svg.innerHTML = `<path d="${d}" pathLength="1"/>`; a.appendChild(svg);
+  setTimeout(() => a.classList.add('is-drawn'), 1100);
 })();

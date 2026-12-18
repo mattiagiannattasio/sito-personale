@@ -1287,3 +1287,14 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .letters-bar .subscribe button[type="submit"] { background: transparent; color: var(--ink); border: 0; border-radius: 0; padding: 0 4px; font-weight: 500; }
 .letters-bar .subscribe button[type="submit"]::after { content: " →"; }
 .letters-bar .subscribe button[type="submit"]:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* 2026-12-18 Header: the site's soft blur instead of the white gradient. */
+.site-header::before { height: 96px; background: linear-gradient(to bottom, #ffffff8c 0%, #ffffff40 55%, #fff0 100%); -webkit-backdrop-filter: blur(9.82px); backdrop-filter: blur(9.82px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, #0000 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, #0000 100%); }
+@media (max-width: 620px) { .site-header::before { height: 104px; } }
+
+/* Hire me: the hand-drawn underline. */
+.hire-send { display: inline-block; }
+.hire-line { position: absolute; left: -2%; right: -2%; bottom: -.22em; width: 104%; height: .2em; overflow: visible; pointer-events: none; }
+.hire-line path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6, .05, .3, 1); }
+.hire-send.is-drawn .hire-line path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .hire-line path { transition: none; } }
