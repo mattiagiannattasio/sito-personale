@@ -660,3 +660,9 @@ document.querySelectorAll('.project-embed').forEach(details => {
   svg.innerHTML = `<path d="${d}" pathLength="1"/>`; a.appendChild(svg);
   setTimeout(() => a.classList.add('is-drawn'), 1100);
 })();
+
+// Header blur appears only after the first scroll.
+(() => {
+  const set = () => document.body.classList.toggle('is-scrolled', scrollY > 8);
+  addEventListener('scroll', set, { passive: true }); set();
+})();

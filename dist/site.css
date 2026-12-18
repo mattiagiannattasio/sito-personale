@@ -1301,3 +1301,5 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 
 /* 2026-12-18 Header blur everywhere, also over the films: blur only, no white veil. */
 .home-page:not(.past-film) .site-header::before, .home-page.over-letters .site-header::before, .hire-page:not(.past-film) .site-header::before { opacity: 1; background: linear-gradient(to bottom, #0000001f 0%, #0000 100%); }
+/* Header blur only once the page has scrolled. */
+body:not(.is-scrolled) .site-header::before { opacity: 0 !important; }
