@@ -1264,3 +1264,42 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 @media (max-width: 900px) { .photo-wall { columns: 2; column-gap: 10px; } .photo-wall figure { margin-bottom: 10px; } }
 .article-media.photo-wall { width: min(1200px, calc(100% - 48px)); max-width: none; }
 .article-media.photo-wall img { max-height: none; object-fit: initial; }
+
+/* 2026-12-18 Hire me: a 21:9 film with one button on top, then the milestones. */
+.hire-hero { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 21 / 9; min-height: 340px; margin: 0 0 clamp(64px, 8vw, 120px); overflow: hidden; background: #111; }
+.hire-film { position: absolute; inset: 0; margin: 0; }
+.hire-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hire-film::after { content: ""; position: absolute; inset: 0; background: #0000002e; }
+.hire-send { position: relative; z-index: 1; color: #fff; font-size: clamp(40px, 5.6vw, 88px); line-height: 1; letter-spacing: -.045em; text-decoration: none; text-shadow: 0 0 30px #0000002e; }
+.hire-send span { display: inline-block; margin-left: .18em; transition: transform .4s var(--ease-settle); }
+.hire-send:hover span, .hire-send:focus-visible span { transform: translateX(.12em); }
+.hire-page .hire-hero { margin-top: 0; }
+.hire-page:not(.past-film) .site-header { color: #fff; }
+.hire-page:not(.past-film) .site-header::before { opacity: 0; }
+.hire-page:not(.past-film) .site-header :is(a, button, .brand, .mobile-work, .menu-toggle) { color: #fff; }
+.hire-page .reading-column { padding-top: 0; }
+@media (max-width: 620px) { .hire-hero { aspect-ratio: auto; height: 62vh; min-height: 0; } .hire-page .hire-hero { margin-top: 0; } }
+
+/* 2026-12-18 Letters bar: no box, the site's soft blur rising from the bottom edge. */
+.letters-bar { border-top: 0; padding-top: 44px; background: linear-gradient(to top, #ffffffe6 0%, #ffffffb3 45%, #fff0 100%); -webkit-backdrop-filter: blur(9.82px); backdrop-filter: blur(9.82px); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 52%, #0000 100%); mask-image: linear-gradient(to top, #000 0%, #000 52%, #0000 100%); }
+.letters-bar .subscribe input { border: 0; border-bottom: 1px solid #0000004d; border-radius: 0; background: transparent; padding-left: 0; box-shadow: none; }
+.letters-bar .subscribe input:focus { outline: none; border-bottom-color: var(--ink); }
+.letters-bar .subscribe button[type="submit"] { background: transparent; color: var(--ink); border: 0; border-radius: 0; padding: 0 4px; font-weight: 500; }
+.letters-bar .subscribe button[type="submit"]::after { content: " →"; }
+.letters-bar .subscribe button[type="submit"]:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* 2026-12-18 Header: the site's soft blur instead of the white gradient. */
+.site-header::before { height: 96px; background: linear-gradient(to bottom, #ffffff8c 0%, #ffffff40 55%, #fff0 100%); -webkit-backdrop-filter: blur(9.82px); backdrop-filter: blur(9.82px); -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 35%, #0000 100%); mask-image: linear-gradient(to bottom, #000 0%, #000 35%, #0000 100%); }
+@media (max-width: 620px) { .site-header::before { height: 104px; } }
+
+/* Hire me: the hand-drawn underline. */
+.hire-send { display: inline-block; }
+.hire-line { position: absolute; left: -2%; right: -2%; bottom: -.22em; width: 104%; height: .2em; overflow: visible; pointer-events: none; }
+.hire-line path { fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset .9s cubic-bezier(.6, .05, .3, 1); }
+.hire-send.is-drawn .hire-line path { stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: reduce) { .hire-line path { transition: none; } }
+
+/* 2026-12-18 Header blur everywhere, also over the films: blur only, no white veil. */
+.home-page:not(.past-film) .site-header::before, .home-page.over-letters .site-header::before, .hire-page:not(.past-film) .site-header::before { opacity: 1; background: linear-gradient(to bottom, #0000001f 0%, #0000 100%); }
+/* Header blur only once the page has scrolled. */
+body:not(.is-scrolled) .site-header::before { opacity: 0 !important; }
