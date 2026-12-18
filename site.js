@@ -643,3 +643,11 @@ document.querySelectorAll('.project-embed').forEach(details => {
   };
   paint(); setInterval(paint, 60000);
 })();
+
+// Hire me: white header while the film is behind it.
+(() => {
+  const hero = document.querySelector('.hire-hero');
+  if (!hero) return;
+  const header = () => document.body.classList.toggle('past-film', hero.getBoundingClientRect().bottom < 72);
+  addEventListener('scroll', header, { passive: true }); addEventListener('resize', header); header();
+})();

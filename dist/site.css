@@ -1273,6 +1273,17 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .hire-send { position: relative; z-index: 1; color: #fff; font-size: clamp(40px, 5.6vw, 88px); line-height: 1; letter-spacing: -.045em; text-decoration: none; text-shadow: 0 0 30px #0000002e; }
 .hire-send span { display: inline-block; margin-left: .18em; transition: transform .4s var(--ease-settle); }
 .hire-send:hover span, .hire-send:focus-visible span { transform: translateX(.12em); }
-.hire-page .hire-hero { margin-top: calc(var(--site-top, 0px) + 84px); }
+.hire-page .hire-hero { margin-top: 0; }
+.hire-page:not(.past-film) .site-header { color: #fff; }
+.hire-page:not(.past-film) .site-header::before { opacity: 0; }
+.hire-page:not(.past-film) .site-header :is(a, button, .brand, .mobile-work, .menu-toggle) { color: #fff; }
 .hire-page .reading-column { padding-top: 0; }
-@media (max-width: 620px) { .hire-hero { aspect-ratio: auto; height: 62vh; min-height: 0; } .hire-page .hire-hero { margin-top: 72px; } }
+@media (max-width: 620px) { .hire-hero { aspect-ratio: auto; height: 62vh; min-height: 0; } .hire-page .hire-hero { margin-top: 0; } }
+
+/* 2026-12-18 Letters bar: no box, the site's soft blur rising from the bottom edge. */
+.letters-bar { border-top: 0; padding-top: 44px; background: linear-gradient(to top, #ffffffe6 0%, #ffffffb3 45%, #fff0 100%); -webkit-backdrop-filter: blur(9.82px); backdrop-filter: blur(9.82px); -webkit-mask-image: linear-gradient(to top, #000 0%, #000 52%, #0000 100%); mask-image: linear-gradient(to top, #000 0%, #000 52%, #0000 100%); }
+.letters-bar .subscribe input { border: 0; border-bottom: 1px solid #0000004d; border-radius: 0; background: transparent; padding-left: 0; box-shadow: none; }
+.letters-bar .subscribe input:focus { outline: none; border-bottom-color: var(--ink); }
+.letters-bar .subscribe button[type="submit"] { background: transparent; color: var(--ink); border: 0; border-radius: 0; padding: 0 4px; font-weight: 500; }
+.letters-bar .subscribe button[type="submit"]::after { content: " →"; }
+.letters-bar .subscribe button[type="submit"]:hover { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
