@@ -1264,3 +1264,12 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 @media (max-width: 900px) { .photo-wall { columns: 2; column-gap: 10px; } .photo-wall figure { margin-bottom: 10px; } }
 .article-media.photo-wall { width: min(1200px, calc(100% - 48px)); max-width: none; }
 .article-media.photo-wall img { max-height: none; object-fit: initial; }
+
+/* 2026-12-18 Hire me in the home language: work grid, link rows, portrait, brief. */
+.hire-page main { padding-top: clamp(120px, 12vw, 180px); }
+.hire-page .hire-press { padding-top: clamp(24px, 3vw, 40px); }
+.hire-me-portrait { padding-top: clamp(72px, 8vw, 120px); }
+.hire-portrait { margin: 0 auto; display: grid; justify-items: center; gap: 12px; }
+.hire-portrait .portrait-swap { width: 160px; height: 200px; }
+.hire-portrait:hover .portrait-work { opacity: 1; filter: none; }
+.hire-portrait figcaption { font-size: 14px; color: var(--muted); }
