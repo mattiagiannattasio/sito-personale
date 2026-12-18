@@ -1265,10 +1265,13 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .article-media.photo-wall { width: min(1200px, calc(100% - 48px)); max-width: none; }
 .article-media.photo-wall img { max-height: none; object-fit: initial; }
 
-/* 2026-12-18 Hire me: writing to Mattia first, then the list. */
-.hire-top { min-height: min(62vh, 640px); display: grid; place-content: center; justify-items: center; gap: 18px; padding: clamp(120px, 14vw, 200px) 24px clamp(64px, 8vw, 120px); text-align: center; }
-.hire-lead { margin: 0; font-size: 15px; color: var(--muted); }
-.hire-mail { display: inline-flex; align-items: center; gap: .3em; padding: .32em .9em .38em; border: 1px solid currentColor; border-radius: 999px; font-size: clamp(36px, 6vw, 88px); line-height: 1; letter-spacing: -.045em; color: var(--ink); text-decoration: none; transition: background-color .3s var(--ease-settle), color .3s var(--ease-settle); }
-.hire-mail:hover, .hire-mail:focus-visible { background: var(--ink); color: var(--paper, #fff); }
-.hire-address { margin: 0; font-size: 14px; color: var(--muted); user-select: all; }
-@media (max-width: 620px) { .hire-top { min-height: 0; padding-bottom: 72px; } }
+/* 2026-12-18 Hire me: a 21:9 film with one button on top, then the milestones. */
+.hire-hero { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 21 / 9; min-height: 340px; margin: 0 0 clamp(64px, 8vw, 120px); overflow: hidden; background: #111; }
+.hire-film { position: absolute; inset: 0; margin: 0; }
+.hire-film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hire-film::after { content: ""; position: absolute; inset: 0; background: #0000002e; }
+.hire-send { position: relative; z-index: 1; height: 64px; padding: 0 34px; font-size: 20px; }
+.hire-page .brief-send.sketch-btn { color: #fff; }
+.hire-page .hire-hero { margin-top: calc(var(--site-top, 0px) + 84px); }
+.hire-page .reading-column { padding-top: 0; }
+@media (max-width: 620px) { .hire-hero { aspect-ratio: auto; height: 62vh; min-height: 0; } .hire-page .hire-hero { margin-top: 72px; } }
