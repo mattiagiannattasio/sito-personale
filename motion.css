@@ -175,7 +175,7 @@
   .work-features:has(.feature-item:hover) .feature-item:not(:hover),
   :has(> .credit-row:hover) > .credit-row:not(:hover),
   .newsletter-details:has(.inline-link:hover) p:not(:has(.inline-link:hover)) {
-    opacity: .42; filter: blur(1.2px);
+    opacity: .4; filter: none;
   }
   /* The row in focus stays ink instead of turning grey. */
   .archive:has(.archive-item:hover) .archive-item:hover .archive-title,
