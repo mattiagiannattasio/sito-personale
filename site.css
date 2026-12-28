@@ -1303,3 +1303,56 @@ p, .hero-intro, .work-summary, .article-deck { text-wrap: pretty; }
 .home-page:not(.past-film) .site-header::before, .home-page.over-letters .site-header::before, .hire-page:not(.past-film) .site-header::before { opacity: 1; background: linear-gradient(to bottom, #0000001f 0%, #0000 100%); }
 /* Header blur only once the page has scrolled. */
 body:not(.is-scrolled) .site-header::before { opacity: 0 !important; }
+
+/* ===== Quiet system (28/12): one column, one edge, three text sizes. ===== */
+:root { --t-big: clamp(32px, 3.8vw, 56px); --t-body: 14px; --t-small: 12px; --col: min(var(--content), calc(100% - 48px)); }
+/* One column, one left edge: text blocks start where images start. */
+.page-intro, .article-head, .article-body, .related-inner, .reading-column { width: var(--col); margin-inline: auto; }
+.page-intro > *, .article-head > *, .article-body > *, .related-inner > *, .reading-column > * { max-width: 460px; }
+.home-page .together-inner, .home-page .chapter-contact .chapter-inner { width: var(--col); max-width: none; margin-inline: auto; }
+/* Three sizes: big titles, body, small grey. */
+.chapter-title, .page-intro .display, .article-title, .brief { font-size: var(--t-big); }
+.archive-title, .archive-item:hover .archive-title, .related-link, .next-project { font-size: var(--t-body); font-weight: 400; }
+.archive-year, .film-caption, .footer-copy, .related-link span, .brief-hint, .article-kicker, .footer-links a { font-size: var(--t-small); line-height: 18px; }
+/* Section labels: one quiet word above each block, same everywhere. */
+.section-label, .chapter-title.section-label { margin: 0 0 var(--space-block); font-size: var(--t-body); line-height: var(--type-body-leading); font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.chapter-contact .section-label { margin-bottom: 28px; }
+/* Work: title and year, nothing else. */
+.archive-type { display: none; }
+.archive-item { grid-template-rows: auto; }
+.archive-title { grid-row: 1 / 3; align-self: center; }
+/* Project end: just the next film. */
+.related-inner { padding-top: var(--space-block); }
+.related-inner .next-project { display: inline-flex; gap: 8px; }
+body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-big); line-height: 1.02; }
+.home-page .chapter-work .work-name, .work-name { font-size: var(--t-body); line-height: 22px; font-weight: 400; letter-spacing: 0; }
+.chapter-link, .sketch-btn, .brief-send, .brief-alt, .letter-send { font-size: var(--t-body); }
+.sun-line, .wx-line { font-size: var(--t-small); }
+.reading-column .section-label, .content-section h2.section-label { font-size: var(--t-body); color: var(--muted); font-weight: 400; letter-spacing: 0; margin-bottom: 28px; }
+/* Home: every block on the work column's edge. */
+.home-page .chapter-contact .chapter-inner { width: min(1200px, calc(100% - 48px)); margin-inline: auto; }
+.chapter-head:has(.section-label) { align-items: baseline; margin-bottom: 28px; }
+.chapter-head .section-label { margin: 0; }
+.chapter-head:has(.section-label) { grid-template-columns: minmax(0,1fr) auto; }
+.chapter-head:has(.section-label) .chapter-link { grid-row: 1; align-self: baseline; }
+.chapter-head:has(.section-label) .chapter-link { grid-column: 2; justify-self: end; margin-top: 0; }
+/* Project pages: gallery on the same column as film and text. */
+.article-media.project-gallery { width: var(--col); }
+/* Project pages (28/12, reference gustavofior.com): one column. Title, text, film and
+   every photo share the same width and edge; photos run full row, one under another. */
+.project-page { --pcol: min(680px, calc(100% - 48px)); }
+.project-page .article-head, .project-page .article-body, .project-page .related-inner,
+.project-page .article-media, .project-page .article-video, .project-page .article-hero,
+.project-page .project-cover, .project-page .project-cover.project-portrait, .project-page .project-portrait,
+.project-page .article-media.project-gallery, .project-page .article-media.photo-wall { width: var(--pcol); max-width: none; margin-left: auto; margin-right: auto; }
+.project-page .article-head > *, .project-page .article-body > *, .project-page .related-inner > * { max-width: none; }
+.project-page .article-media img, .project-page .article-hero, .project-page .project-cover img { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
+.project-page .project-gallery, .project-page .article-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.project-page .project-gallery figure, .project-page .project-gallery figure:nth-of-type(3) { grid-column: 1; width: 100%; justify-self: stretch; }
+.project-page .photo-wall { columns: 1; }
+.project-page .photo-wall figure { margin-bottom: 24px; }
+.project-page .article-media, .project-page .article-video { margin-bottom: 24px; }
+.project-page .article-body { margin-top: 40px; margin-bottom: 40px; }
+/* No fixed heights anywhere on project pages: every frame keeps its own proportions. */
+.project-page main img, .project-page main video, .project-page .project-film video, .project-page .article-video video { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
+.project-page .project-film video { background: none; }
