@@ -453,6 +453,8 @@ document.querySelectorAll('.project-embed').forEach(details => {
     const v = localStorage.getItem(KEY);
     if (v === 'subscribed' || (v && Date.now() - +v < DAYS * 864e5)) return;
   } catch (e) {}
+  // 28/12: the home and the Newsletter page carry their own form, so the bar stays off everywhere unless a page opts in.
+  if (!document.body.hasAttribute('data-letters-bar')) return;
   if (document.body.classList.contains('home-page') || document.body.classList.contains('newsletter-page') || /the-creative-lens/.test(location.pathname)) return;
   const bar = document.createElement('aside');
   bar.className = 'letters-bar'; bar.setAttribute('aria-label', 'Newsletter');
