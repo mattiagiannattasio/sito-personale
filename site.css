@@ -1353,3 +1353,6 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 .project-page .photo-wall figure { margin-bottom: 24px; }
 .project-page .article-media, .project-page .article-video { margin-bottom: 24px; }
 .project-page .article-body { margin-top: 40px; margin-bottom: 40px; }
+/* No fixed heights anywhere on project pages: every frame keeps its own proportions. */
+.project-page main img, .project-page main video, .project-page .project-film video, .project-page .article-video video { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
+.project-page .project-film video { background: none; }
