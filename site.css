@@ -1338,3 +1338,18 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 .chapter-head:has(.section-label) .chapter-link { grid-column: 2; justify-self: end; margin-top: 0; }
 /* Project pages: gallery on the same column as film and text. */
 .article-media.project-gallery { width: var(--col); }
+/* Project pages (28/12, reference gustavofior.com): one column. Title, text, film and
+   every photo share the same width and edge; photos run full row, one under another. */
+.project-page { --pcol: min(680px, calc(100% - 48px)); }
+.project-page .article-head, .project-page .article-body, .project-page .related-inner,
+.project-page .article-media, .project-page .article-video, .project-page .article-hero,
+.project-page .project-cover, .project-page .project-cover.project-portrait, .project-page .project-portrait,
+.project-page .article-media.project-gallery, .project-page .article-media.photo-wall { width: var(--pcol); max-width: none; margin-left: auto; margin-right: auto; }
+.project-page .article-head > *, .project-page .article-body > *, .project-page .related-inner > * { max-width: none; }
+.project-page .article-media img, .project-page .article-hero, .project-page .project-cover img { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
+.project-page .project-gallery, .project-page .article-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.project-page .project-gallery figure, .project-page .project-gallery figure:nth-of-type(3) { grid-column: 1; width: 100%; justify-self: stretch; }
+.project-page .photo-wall { columns: 1; }
+.project-page .photo-wall figure { margin-bottom: 24px; }
+.project-page .article-media, .project-page .article-video { margin-bottom: 24px; }
+.project-page .article-body { margin-top: 40px; margin-bottom: 40px; }
