@@ -1378,3 +1378,11 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 .hero-icons.hand a:nth-child(3) path { animation-delay: 6.5s; } .hero-icons.hand a:nth-child(3) path + path { animation-delay: 7.0s; }
 @keyframes pen-draw { to { stroke-dashoffset: 0; } }
 @media (prefers-reduced-motion: reduce) { .hero-icons.hand path { animation: none; stroke-dashoffset: 0; } }
+/* Less perfect (29/12, Mattia): each mark leans and sits a little differently. */
+.hero-icons.hand { align-items: center; }
+.hero-icons.hand a:nth-child(1) svg { transform: rotate(-2.5deg) translateY(.5px); width: 41px; height: 41px; }
+.hero-icons.hand a:nth-child(2) svg { transform: rotate(2deg) translateY(-1px); width: 38.5px; height: 38.5px; }
+.hero-icons.hand a:nth-child(3) svg { transform: rotate(-1deg) translateY(1px); width: 40.5px; height: 40.5px; }
+.hero-icons.hand a:nth-child(2) path { stroke-width: 1.48; }
+/* Home: the big name is already on screen, so no name in the bar (29/12, Mattia). */
+.home-page .site-header .brand { visibility: hidden; }
