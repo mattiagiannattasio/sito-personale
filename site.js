@@ -668,3 +668,10 @@ document.querySelectorAll('.project-embed').forEach(details => {
   const set = () => document.body.classList.toggle('is-scrolled', scrollY > 8);
   addEventListener('scroll', set, { passive: true }); set();
 })();
+
+/* Home: hide the mobile scroll arrow once the visitor scrolls (29/12). */
+(() => {
+  if (!document.body.classList.contains('home-page')) return;
+  const mark = () => { if (window.scrollY > 24) { document.body.classList.add('scrolled'); window.removeEventListener('scroll', mark); } };
+  window.addEventListener('scroll', mark, { passive: true }); mark();
+})();
