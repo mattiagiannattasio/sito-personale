@@ -1384,3 +1384,5 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 .hero-icons.hand a:nth-child(2) svg { transform: rotate(2deg) translateY(-1px); width: 38.5px; height: 38.5px; }
 .hero-icons.hand a:nth-child(3) svg { transform: rotate(-1deg) translateY(1px); width: 40.5px; height: 40.5px; }
 .hero-icons.hand a:nth-child(2) path { stroke-width: 1.48; }
+/* Home: the big name is already on screen, so no name in the bar (29/12, Mattia). */
+.home-page .site-header .brand { visibility: hidden; }
