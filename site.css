@@ -1356,3 +1356,13 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 /* No fixed heights anywhere on project pages: every frame keeps its own proportions. */
 .project-page main img, .project-page main video, .project-page .project-film video, .project-page .article-video video { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
 .project-page .project-film video { background: none; }
+/* Channels (29/12): the site is the one link in every bio, so the main channels sit on the
+   first screen, over the studio film, from the first second. YouTube first. */
+.hf-links { grid-column: 7 / -1; justify-self: end; display: flex; gap: 28px; }
+.hf-links a { color: #fff; font-size: var(--t-body); line-height: 22px; text-decoration: underline; text-decoration-color: #ffffff59; text-underline-offset: 4px; transition: text-decoration-color var(--control-time); }
+.hf-links a:hover, .hf-links a:focus-visible { text-decoration-color: #fff; }
+.js-film .hero-foot > .hf-links { animation: none; }
+@media (max-width: 760px) {
+  .hf-links { grid-column: 1 / -1; grid-row: 2; justify-self: start; gap: 22px; margin-top: 10px; }
+  .hf-links a { font-size: 15px; padding-block: 6px; }
+}
