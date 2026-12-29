@@ -1356,3 +1356,15 @@ body .page-intro .display, .work-page .page-intro .display { font-size: var(--t-
 /* No fixed heights anywhere on project pages: every frame keeps its own proportions. */
 .project-page main img, .project-page main video, .project-page .project-film video, .project-page .article-video video { width: 100%; height: auto; max-height: none; object-fit: contain; aspect-ratio: auto; }
 .project-page .project-film video { background: none; }
+
+/* Channels under the name (29/12, Mattia chose D2): YouTube, Instagram, Newsletter as small
+   white marks, the one place on the first screen where the channels live. */
+.hero-name { position: relative; }
+.hero-icons { display:flex; justify-content:center; gap:22px; margin-top: clamp(18px,2.2vw,34px); letter-spacing:0; }
+.hero-icons a { display:grid; place-items:center; width:40px; height:40px; color:#fff; opacity:.92; transition: opacity var(--control-time), transform var(--control-time); }
+.hero-icons a:hover { opacity:1; transform: translateY(-2px); }
+.hero-icons svg { width:24px; height:24px; fill:currentColor; filter: drop-shadow(0 0 18px #0000004d); }
+.js-film .hero-icons { animation: ho-fade 900ms var(--ease-settle) 4600ms both; }
+@media (max-width:760px){ .hero-icons { gap:18px; } .hero-icons svg { width:26px; height:26px; } }
+.hero-center { align-self:center; display:flex; flex-direction:column; align-items:center; }
+.hero-icons svg[fill="none"] { fill: none; }
